@@ -134,7 +134,7 @@ ros2 bag record /Odometry /training/map_live /training/path /training/pid_sample
   /training/cmd_vel /training/flight_status /mavros/state /training/truth
 ```
 
-记录飞控进入 OFFBOARD 并解锁、跟踪完成、自动降落并上锁。用空中真值核对目标距离和箱体净空，再核对落地误差。提交地图、路径、PID 曲线、验收器输出和课程提交号。遇到没有里程计，先查仿真时间和两路原始传感器；若 MAVROS 未连接，运行 `ros2 run training_flight_bridge sitl_fcu_url` 并与 PX4 当前实例端口核对。
+记录飞控进入 OFFBOARD 并解锁、跟踪完成、自动降落并上锁。两班都用 Gazebo 真值核对三个指标。空中距目标最近不超过 0.35 m，空中机体中心到箱体边缘的水平距离大于 0.34 m，落地上锁时的水平误差不超过 0.35 m。提交地图、路径、PID 曲线、验收器输出和课程提交号。遇到没有里程计，先查仿真时间和两路原始传感器；若 MAVROS 未连接，运行 `ros2 run training_flight_bridge sitl_fcu_url` 并与 PX4 当前实例端口核对。
 
 ## 可选的 Docker 环境
 

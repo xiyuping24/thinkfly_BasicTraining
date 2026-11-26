@@ -1,6 +1,6 @@
 # 思飞新生仿真课 · ROS 2 Humble
 
-在 Ubuntu 22.04 上直接使用 ROS 2 Humble。已有 Humble 的同学从[学生手册的编译步骤](docs/ros2-student-lab.md#编译和分包测试)开始核对依赖。Docker 是同一课程的可选环境。使用 Ubuntu 20.04 + ROS Noetic 的同学选本仓库的 `ros1-noetic` 分支。
+在 Ubuntu 22.04 上直接使用 ROS 2 Humble。已有 Humble 的同学按[学生手册](docs/ros2-student-lab.md#准备原生环境)补齐仿真依赖后直接编译。Docker 是同一课程的可选环境。使用 Ubuntu 20.04 + ROS Noetic 的同学选本仓库的 `ros1-noetic` 分支。
 
 | 实验 | 学生要复现什么 | 交什么 |
 |---|---|---|
