@@ -1,13 +1,6 @@
 /build/
-/devel/
 /install/
-/ros2/build/
-/ros2/install/
-/ros2/log/
-/logs/
-/.catkin_workspace
-/.catkin_tools/
-/src/CMakeLists.txt
+/log/
 __pycache__/
 .pytest_cache/
 *.py[cod]

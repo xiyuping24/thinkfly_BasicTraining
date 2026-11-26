@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>training_fast_lio</name>
+  <version>0.1.0</version>
+  <description>Native FAST-LIO2 state estimation for instantaneous Gazebo LiDAR scans and IMU measurements.</description>
+  <maintainer email="maintainers@example.org">Training maintainers</maintainer>
+  <license>GPL-2.0</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>rclcpp</depend>
+  <depend>sensor_msgs</depend>
+  <depend>nav_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>tf2_ros</depend>
+  <depend>pcl_conversions</depend>
+  <depend>libpcl-all-dev</depend>
+  <depend>eigen</depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>ament_index_python</exec_depend>
+  <test_depend>launch_testing_ament_cmake</test_depend>
+  <test_depend>rclpy</test_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

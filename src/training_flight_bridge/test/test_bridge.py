@@ -1,10 +1,11 @@
 import math
 from pathlib import Path
 import sys
+import tempfile
 import unittest
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from training_flight_bridge.bridge import Alignment, Flight, local_sitl_url
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from training_flight_bridge.bridge import Alignment, Flight, local_sitl_url, sitl_fcu_url
 
 
 class BridgeTests(unittest.TestCase):
@@ -18,10 +19,23 @@ class BridgeTests(unittest.TestCase):
         flight.tick(6, True, "OFFBOARD", True, True, "TRACKING")
         self.assertEqual(flight.phase, "ABORT_LANDING")
 
+    def test_reads_instance_zero_ports_from_the_built_firmware(self):
+        with tempfile.TemporaryDirectory() as root:
+            rc = Path(root) / 'build/px4_sitl_default/etc/init.d-posix/px4-rc.mavlink'
+            rc.parent.mkdir(parents=True)
+            rc.write_text('udp_offboard_port_local=$((34580+px4_instance))\n'
+                          'udp_offboard_port_remote=$((24540+px4_instance))\n')
+            self.assertEqual(sitl_fcu_url(root), 'udp://127.0.0.1:24540@127.0.0.1:34580')
+            rc.write_text('udp_offboard_port_remote=$((24540+px4_instance))\n')
+            with self.assertRaisesRegex(ValueError, 'local offboard port'):
+                sitl_fcu_url(root)
+
     def test_simulator_link_and_pose_transform(self):
         self.assertTrue(local_sitl_url("udp://:24540@localhost:34580"))
         self.assertFalse(local_sitl_url("/dev/ttyUSB0:921600"))
         self.assertFalse(local_sitl_url("udp://:14540@10.0.0.2:14557"))
+        self.assertFalse(local_sitl_url("udp://127.0.0.1:0@127.0.0.1:14580"))
+        self.assertFalse(local_sitl_url("udp://127.0.0.1:14540@127.0.0.1:65536"))
         map_pose = (1, 2, 3, 0.0)
         local_pose = (10, 20, 30, math.pi / 2)
         transform = Alignment(map_pose, local_pose)

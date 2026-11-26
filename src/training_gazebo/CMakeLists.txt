@@ -1,0 +1,20 @@
+cmake_minimum_required(VERSION 3.8)
+project(training_gazebo)
+find_package(ament_cmake REQUIRED)
+find_package(ament_cmake_python REQUIRED)
+find_package(gazebo_dev REQUIRED)
+find_package(gazebo_ros REQUIRED)
+find_package(rclcpp REQUIRED)
+find_package(sensor_msgs REQUIRED)
+
+add_library(training_mid360 SHARED src/mid360_plugin.cpp src/mid360_scan.cpp)
+target_compile_features(training_mid360 PRIVATE cxx_std_17)
+ament_target_dependencies(training_mid360 gazebo_dev gazebo_ros rclcpp sensor_msgs)
+# Gazebo's bundled ODE implements the geometry intersection calls.
+target_link_libraries(training_mid360 gazebo_ode)
+
+ament_python_install_package(${PROJECT_NAME})
+install(TARGETS training_mid360 LIBRARY DESTINATION lib)
+install(PROGRAMS scripts/imu_stability_gate.py DESTINATION lib/${PROJECT_NAME})
+install(DIRECTORY launch worlds models config DESTINATION share/${PROJECT_NAME})
+ament_package()

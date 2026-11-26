@@ -1,0 +1,81 @@
+{
+  "passed": true,
+  "checks": {
+    "clock": true,
+    "truth": true,
+    "imu": true,
+    "scan": true,
+    "registered_body_cloud": true,
+    "lio": true,
+    "box_on_live_map": true,
+    "path": true,
+    "mavros_local_odom": true,
+    "px4_connected": true,
+    "landed_disarmed": true,
+    "armed_offboard": true,
+    "auto_land": true,
+    "airborne": true,
+    "obstacle_clearance": true,
+    "goal_while_airborne": true,
+    "pid": true,
+    "complete": true,
+    "flight": true,
+    "landed_at_goal": true
+  },
+  "counts": {
+    "fcu": 41,
+    "clock": 5028,
+    "imu": 5027,
+    "truth": 1117,
+    "path": 1,
+    "tracker": 804,
+    "pid": 804,
+    "scan": 402,
+    "grounded": 200,
+    "phase": 788,
+    "lio": 378,
+    "cloud": 378,
+    "box_cells": 377,
+    "tracking_samples": 590,
+    "local": 1038
+  },
+  "phases": [
+    "WAITING",
+    "PRESTREAM",
+    "ARMING",
+    "ACTIVE",
+    "LANDING",
+    "SUCCEEDED"
+  ],
+  "last": {
+    "fcu": {
+      "connected": true,
+      "armed": false,
+      "mode": "AUTO.LAND"
+    },
+    "clock": 40.224,
+    "imu": 40.224,
+    "truth": [
+      3.1847678268585145,
+      0.02810236940990218,
+      0.054565517759692796
+    ],
+    "path": 6,
+    "tracker": "COMPLETE",
+    "pid": "COMPLETE",
+    "scan": 3000,
+    "grounded": true,
+    "phase": "SUCCEEDED",
+    "lio": [
+      "camera_init",
+      "body"
+    ],
+    "cloud": 3000,
+    "box_cells": 22,
+    "local": "map"
+  },
+  "max_z": 1.3275899190116447,
+  "final_xy_error": 0.18689273128848158,
+  "min_box_gap": 0.5315442879183262,
+  "min_goal_distance": 0.07931456237645075
+}

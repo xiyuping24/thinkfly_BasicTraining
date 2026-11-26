@@ -1,0 +1,58 @@
+{
+  "passed": true,
+  "checks": {
+    "clock": true,
+    "truth": true,
+    "imu": true,
+    "scan": true,
+    "registered_body_cloud": true,
+    "lio": true,
+    "box_on_live_map": true,
+    "path": true,
+    "mavros_local_odom": true,
+    "px4_connected": true,
+    "landed_disarmed": true
+  },
+  "counts": {
+    "fcu": 6,
+    "clock": 707,
+    "imu": 707,
+    "truth": 157,
+    "path": 1,
+    "scan": 56,
+    "grounded": 27,
+    "lio": 32,
+    "cloud": 32,
+    "box_cells": 32,
+    "local": 1
+  },
+  "phases": [],
+  "last": {
+    "fcu": {
+      "connected": true,
+      "armed": false,
+      "mode": "MANUAL"
+    },
+    "clock": 5.656,
+    "imu": 5.656,
+    "truth": [
+      -6.360653161591814e-11,
+      1.1308613079254908e-07,
+      0.054000478778105564
+    ],
+    "path": 6,
+    "scan": 3000,
+    "grounded": true,
+    "lio": [
+      "camera_init",
+      "body"
+    ],
+    "cloud": 3000,
+    "box_cells": 21,
+    "local": "map"
+  },
+  "max_z": 0.19435136960000002,
+  "final_xy_error": 3.0000000000636087,
+  "min_box_gap": null,
+  "min_goal_distance": null
+}

@@ -1,15 +1,21 @@
 <?xml version="1.0"?>
-<package format="2">
+<package format="3">
   <name>training_flight_bridge</name>
   <version>0.1.0</version>
-  <description>Offboard velocity adapter for the local PX4 training simulator</description>
+  <description>Local PX4 SITL control with ROS 2 MAVROS.</description>
   <maintainer email="training@example.org">Thinkfly Studio</maintainer>
   <license>Proprietary</license>
-  <buildtool_depend>catkin</buildtool_depend>
-  <depend>geometry_msgs</depend>
-  <depend>mavros_msgs</depend>
-  <depend>nav_msgs</depend>
-  <depend>rospy</depend>
-  <depend>std_msgs</depend>
-  <test_depend>python3-nose</test_depend>
+  <buildtool_depend>ament_python</buildtool_depend>
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>mavros</exec_depend>
+  <exec_depend>mavros_msgs</exec_depend>
+  <exec_depend>nav_msgs</exec_depend>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>rcl_interfaces</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <test_depend>python3-pytest</test_depend>
+  <export><build_type>ament_python</build_type></export>
 </package>

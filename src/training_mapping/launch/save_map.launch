@@ -1,6 +1,0 @@
-<launch>
-  <arg name="prefix" default="/tmp/training_map"/>
-  <node pkg="map_server" type="map_saver" name="training_map_saver" args="-f '$(arg prefix)'" output="screen">
-    <remap from="map" to="/training/map_live"/>
-  </node>
-</launch>
