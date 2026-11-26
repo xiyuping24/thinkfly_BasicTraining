@@ -1,0 +1,9 @@
+training_position_pid:
+  ros__parameters:
+    height: 1.2
+    kp: [1.0, 1.0, 1.2]
+    ki: [0.025, 0.025, 0.04]
+    kd: [0.30, 0.30, 0.35]
+    max_xy: 0.8
+    max_z: 0.55
+    tolerance: 0.14

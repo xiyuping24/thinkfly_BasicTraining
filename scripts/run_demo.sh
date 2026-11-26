@@ -27,4 +27,8 @@ tx=$(sed -nE 's/^udp_offboard_port_local=\$\(\(([0-9]+)\+px4_instance\)\).*/\1/p
 url=${TRAINING_FCU_URL:-udp://:${rx:-14540}@127.0.0.1:${tx:-14557}}
 echo "ROS_MASTER_URI=$ROS_MASTER_URI  ROS_HOME=$ROS_HOME  FCU=$url"
 cd "$ROS_HOME"
+if [[ "${1:-}" == --sensors-only ]]; then
+  shift
+  exec roslaunch training_sim sensors.launch fcu_url:="$url" "$@"
+fi
 exec roslaunch "$root/scripts/demo.launch" fcu_url:="$url" "$@"
