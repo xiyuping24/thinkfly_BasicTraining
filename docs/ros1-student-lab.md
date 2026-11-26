@@ -10,12 +10,12 @@
 
 ## 1. 取得自己的训练目录
 
-本手册对应 `sim-training` 分支。课程首版交付时，该分支在实验室电脑的本地 Git 仓库，暂待上传。若新机提示找不到 git，先执行 `sudo apt update` 和 `sudo apt install git`。请学生各用一个独立目录，以下统一用 `$HOME/thinkfly_lab`。若同名目录已有成果，可以继续使用它，或选一个新目录并在后续命令中替换路径。
+本手册对应 `ros1-noetic` 分支。课程首版交付时，该分支在实验室电脑的本地 Git 仓库，暂待上传。若新机提示找不到 git，先执行 `sudo apt update` 和 `sudo apt install git`。请学生各用一个独立目录，以下统一用 `$HOME/thinkfly_lab`。若同名目录已有成果，可以继续使用它，或选一个新目录并在后续命令中替换路径。
 
 **在存有课程分支的电脑上**，从本地仓库克隆。这条命令复制已提交的训练源码，构建目录会在第 3 节生成。
 
 ```bash
-git clone --no-hardlinks --branch sim-training --single-branch \
+git clone --no-hardlinks --branch ros1-noetic --single-branch \
   /home/xyp/robocup_ws/thinkfly_BasicTraining "$HOME/thinkfly_lab"
 ```
 
@@ -23,16 +23,16 @@ git clone --no-hardlinks --branch sim-training --single-branch \
 
 ```bash
 git -C /home/xyp/robocup_ws/thinkfly_BasicTraining bundle create \
-  /tmp/thinkfly-sim-training.bundle sim-training
+  /tmp/thinkfly-ros1-noetic.bundle ros1-noetic
 ```
 
 学生把离线包放入自己的主目录，然后克隆。上面两种克隆方式任选其一。
 
 ```bash
-git clone --branch sim-training "$HOME/thinkfly-sim-training.bundle" "$HOME/thinkfly_lab"
+git clone --branch ros1-noetic "$HOME/thinkfly-ros1-noetic.bundle" "$HOME/thinkfly_lab"
 ```
 
-两种方式都用下面的命令核对。应看到 `sim-training`、一串提交号，以及 `scripts/run_demo.sh`。`src/training_*` 是教学代码，`src/vendor` 提供随课编译的 FAST-LIO、模拟雷达插件和消息定义。
+两种方式都用下面的命令核对。应看到 `ros1-noetic`、一串提交号，以及 `scripts/run_demo.sh`。`src/training_*` 是教学代码，`src/vendor` 提供随课编译的 FAST-LIO、模拟雷达插件和消息定义。
 
 ```bash
 cd "$HOME/thinkfly_lab"

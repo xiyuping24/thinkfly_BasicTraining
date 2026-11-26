@@ -1,13 +1,9 @@
 # thinkfly_BasicTraining
 用于思飞工作室控制组新同学（算法组新同学）培训，旨在帮助建立从仿真工作空间到真机工作空间的过渡
 
-## 学生入口
+## ROS 1 Noetic 学生入口
 
-| 上机环境 | 从这里开始 |
-|---|---|
-| 实验室 Noetic 电脑，或准备复现原版 PX4 + Gazebo | [ROS 1 学生手册](docs/ros1-student-lab.md)，从获取本地分支、编译到用两个终端观察话题、录包、绘制 PID 曲线 |
-| Linux 电脑有 Docker，希望从 ROS 2 开始 | [ROS 2 Humble 学生手册](docs/ros2-student-lab.md)，在容器内分包构建和验收，用简化机体理解数据流 |
-| 已有本仓库 ROS 1 仿真后端，准备验证 ROS 2 与 PX4 联调 | 同一份 ROS 2 手册的 `sitl` 实验，Humble 节点执行建图、规划、位置 PID 和飞行状态机 |
+本分支 `ros1-noetic` 用 Ubuntu 20.04、ROS Noetic 和 catkin。请按[学生手册](docs/ros1-student-lab.md)依次复现五项实验。使用 Ubuntu 22.04 和 ROS 2 Humble 的同学选 `ros2-humble` 分支，两班使用相同场景、数据链和验收目标。
 
 [首版仿真验收记录](docs/simulation-validation.md) 给出了从干净克隆复现的环境、分包测试和飞行实测结果。
 
