@@ -1,0 +1,34 @@
+<launch>
+  <arg name="gui" default="false"/>
+  <arg name="world" default="$(find training_sim)/worlds/training.world"/>
+  <arg name="px4_root" default="$(eval optenv('PX4_ROOT', env('HOME') + '/PX4_Firmware'))"/>
+  <arg name="fcu_url" default="udp://:24540@localhost:34580"/>
+  <env name="GAZEBO_MODEL_PATH" value="$(arg px4_root)/Tools/sitl_gazebo/models:$(optenv GAZEBO_MODEL_PATH)"/>
+  <env name="GAZEBO_PLUGIN_PATH" value="$(arg px4_root)/build/px4_sitl_default/build_gazebo:$(optenv GAZEBO_PLUGIN_PATH)"/>
+  <env name="LD_LIBRARY_PATH" value="$(arg px4_root)/build/px4_sitl_default/build_gazebo:$(optenv LD_LIBRARY_PATH)"/>
+
+  <param name="training_iris_sdf"
+         command="python3 '$(find training_sim)/scripts/iris_model.py' '$(arg px4_root)' '$(find training_sim)'"/>
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="gui" value="$(arg gui)"/>
+    <arg name="world_name" value="$(arg world)"/>
+    <arg name="server_required" value="true"/>
+  </include>
+  <node pkg="training_sim" type="start_sitl.sh" name="sitl" args="'$(arg px4_root)'" output="screen" required="true">
+    <env name="PX4_SIM_MODEL" value="iris"/>
+    <env name="PX4_ESTIMATOR" value="ekf2"/>
+  </node>
+  <node pkg="gazebo_ros" type="spawn_model" name="spawn_iris" output="screen"
+        args="-sdf -param /training_iris_sdf -model iris -x 0 -y 0 -z 0.20 -Y 0"/>
+  <include file="$(find mavros)/launch/node.launch">
+    <arg name="pluginlists_yaml" value="$(find training_sim)/config/mavros_plugins.yaml"/>
+    <arg name="config_yaml" value="$(find mavros)/launch/px4_config.yaml"/>
+    <arg name="tgt_system" value="1"/>
+    <arg name="tgt_component" value="1"/>
+    <arg name="gcs_url" value=""/>
+    <arg name="fcu_url" value="$(arg fcu_url)"/>
+  </include>
+  <node pkg="training_sim" type="imu_stability_gate.py" name="imu_stability_gate" output="screen"/>
+  <rosparam command="load" file="$(find training_sim)/config/fast_lio.yaml"/>
+  <node pkg="fast_lio" type="fastlio_mapping" name="laserMapping" output="screen" required="true"/>
+</launch>

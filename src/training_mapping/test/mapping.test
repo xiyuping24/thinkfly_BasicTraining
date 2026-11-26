@@ -1,0 +1,4 @@
+<launch>
+  <include file="$(find training_mapping)/launch/mapping.launch"/>
+  <test test-name="mapping" pkg="training_mapping" type="check_mapping.py" time-limit="35"/>
+</launch>

@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>training_planner_2d</name>
+  <version>0.1.0</version>
+  <description>Plan a two-dimensional path on a saved occupancy map.</description>
+  <maintainer email="training@example.org">Thinkfly Studio</maintainer>
+  <license>Proprietary</license>
+  <buildtool_depend>catkin</buildtool_depend>
+  <exec_depend>rospy</exec_depend>
+  <exec_depend>nav_msgs</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>map_server</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>python3-scipy</exec_depend>
+  <test_depend>rostest</test_depend>
+  <test_depend>python3-nose</test_depend>
+</package>

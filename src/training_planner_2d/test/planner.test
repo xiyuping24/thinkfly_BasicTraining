@@ -1,0 +1,4 @@
+<launch>
+  <include file="$(find training_planner_2d)/launch/plan.launch"/>
+  <test test-name="planner" pkg="training_planner_2d" type="check_planner.py" time-limit="20"/>
+</launch>

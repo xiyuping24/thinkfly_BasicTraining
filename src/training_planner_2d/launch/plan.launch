@@ -1,0 +1,19 @@
+<launch>
+  <arg name="map_file" default="$(find training_planner_2d)/maps/classroom.yaml"/>
+  <arg name="start_x" default="0.0"/>
+  <arg name="start_y" default="0.0"/>
+  <arg name="goal_x" default="3.0"/>
+  <arg name="goal_y" default="0.0"/>
+  <arg name="inflation_m" default="0.4"/>
+  <node pkg="map_server" type="map_server" name="training_map_server" args="'$(arg map_file)'" ns="training" output="screen">
+    <param name="frame_id" value="map"/>
+    <remap from="map" to="/training/map_static"/>
+  </node>
+  <node pkg="training_planner_2d" type="static_planner.py" name="training_planner" output="screen" required="true">
+    <param name="start_x" value="$(arg start_x)"/>
+    <param name="start_y" value="$(arg start_y)"/>
+    <param name="goal_x" value="$(arg goal_x)"/>
+    <param name="goal_y" value="$(arg goal_y)"/>
+    <param name="inflation_m" value="$(arg inflation_m)"/>
+  </node>
+</launch>

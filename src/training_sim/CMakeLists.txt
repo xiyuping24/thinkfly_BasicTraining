@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.10)
+project(training_sim)
+find_package(catkin REQUIRED)
+catkin_package()
+catkin_install_python(PROGRAMS scripts/imu_stability_gate.py DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION})
+install(DIRECTORY launch config models worlds DESTINATION ${CATKIN_PACKAGE_SHARE_DESTINATION})
+install(FILES scripts/iris_model.py DESTINATION ${CATKIN_PACKAGE_SHARE_DESTINATION}/scripts)
+install(PROGRAMS scripts/start_sitl.sh DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION})

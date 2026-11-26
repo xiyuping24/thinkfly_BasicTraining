@@ -1,0 +1,20 @@
+<launch>
+  <arg name="gui" default="false"/>
+  <arg name="fcu_url" default="udp://:14540@127.0.0.1:14557"/>
+  <arg name="flight" default="false"/>
+  <include file="$(find training_sim)/launch/sensors.launch">
+    <arg name="gui" value="$(arg gui)"/>
+    <arg name="fcu_url" value="$(arg fcu_url)"/>
+  </include>
+  <!-- Known map survey origin for this fixed spawn only. -->
+  <node pkg="tf2_ros" type="static_transform_publisher" name="training_map_origin"
+        args="0 0 0 0 0 0 map camera_init"/>
+  <include file="$(find training_mapping)/launch/mapping.launch">
+    <arg name="ray_origin" value="[0.0, 0.0, 0.10]"/>
+  </include>
+  <include file="$(find training_planner_2d)/launch/plan.launch"/>
+  <group if="$(arg flight)">
+    <include file="$(find training_position_pid)/launch/tracker.launch"/>
+    <include file="$(find training_flight_bridge)/launch/sitl_bridge.launch"/>
+  </group>
+</launch>

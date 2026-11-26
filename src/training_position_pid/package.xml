@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>training_position_pid</name>
+  <version>0.1.0</version>
+  <description>FAST-LIO position PID and waypoint tracking exercises</description>
+  <maintainer email="training@example.org">Thinkfly Studio</maintainer>
+  <license>BSD</license>
+  <buildtool_depend>catkin</buildtool_depend>
+  <depend>geometry_msgs</depend>
+  <depend>nav_msgs</depend>
+  <depend>rospy</depend>
+  <depend>std_msgs</depend>
+  <build_depend>message_generation</build_depend>
+  <exec_depend>message_runtime</exec_depend>
+  <test_depend>python3-nose</test_depend>
+</package>

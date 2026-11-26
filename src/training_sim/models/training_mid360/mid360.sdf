@@ -1,0 +1,98 @@
+<?xml version="1.0"?>
+<sdf version='1.5'>
+  <model name='mid360'>
+    <!-- 雷达本体（外壳 + 碰撞体） -->
+    <link name='mid360_base'>
+      <pose frame=''>0 0 0 0 -0 0</pose>
+      <inertial>
+        <pose frame=''>0 0 0 0 -0 0</pose>
+        <mass>0.265</mass>
+        <inertia>
+          <ixx>0.0002</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.0002</iyy>
+          <iyz>0</iyz>
+          <izz>0.0002</izz>
+        </inertia>
+      </inertial>
+      <collision name='mid360_collision'>
+        <pose frame=''>0 0 0 0 -0 0</pose>
+        <geometry>
+          <cylinder><radius>0.032</radius><length>0.05</length></cylinder>
+        </geometry>
+      </collision>
+      <visual name='mid360_visual'>
+        <pose frame=''>0 0 0 0 -0 0</pose>
+        <geometry>
+          <cylinder><radius>0.032</radius><length>0.05</length></cylinder>
+        </geometry>
+        <material>
+          <script>
+            <name>Gazebo/DarkGrey</name>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+          </script>
+        </material>
+      </visual>
+      <gravity>1</gravity>
+      <velocity_decay/>
+
+      <!-- CPU ray casts from the Mid360 scan pattern, at 10 scans/second. -->
+      <sensor name='laser_livox' type='ray'>
+        <always_on>1</always_on>
+        <visualize>false</visualize>
+        <update_rate>10</update_rate>
+        <plugin name='gazebo_ros_laser_controller' filename='liblivox_laser_simulation.so'>
+          <ray>
+            <scan>
+              <horizontal>
+                <samples>100</samples>
+                <resolution>1</resolution>
+                <min_angle>0</min_angle>
+                <max_angle>6.28318530718</max_angle>
+              </horizontal>
+              <vertical>
+                <samples>360</samples>
+                <resolution>1</resolution>
+                <min_angle>-0.0561996587</min_angle>
+                <max_angle>0.981318014</max_angle>
+              </vertical>
+            </scan>
+            <range>
+              <min>0.1</min>
+              <max>30.0</max>
+              <resolution>0.02</resolution>
+            </range>
+            <noise>
+              <type>gaussian</type>
+              <mean>0.0</mean>
+              <stddev>0.01</stddev>
+            </noise>
+          </ray>
+          <samples>3000</samples>
+          <downsample>1</downsample>
+          <csv_file_name>mid360.csv</csv_file_name>
+          <ros_topic>scan_pc2</ros_topic>
+        </plugin>
+        <pose frame=''>0 0 0 0 -0 0</pose>
+      </sensor>
+
+      <!-- 内置 IMU（gazebo_ros_imu_sensor，发布 /livox/imu，REP103 ENU） -->
+      <sensor name='mid360_imu' type='imu'>
+        <always_on>1</always_on>
+        <update_rate>200</update_rate>
+        <topic>/livox/imu</topic>
+        <plugin filename='libgazebo_ros_imu_sensor.so' name='imu_plugin'>
+          <topicName>/livox/imu</topicName>
+          <bodyName>mid360_link</bodyName>
+          <updateRateHZ>200.0</updateRateHZ>
+          <gaussianNoise>0.0</gaussianNoise>
+          <xyzOffset>0 0 0</xyzOffset>
+          <rpyOffset>0 0 0</rpyOffset>
+          <frameName>mid360_link</frameName>
+        </plugin>
+        <pose frame=''>0 0 0 0 -0 0</pose>
+      </sensor>
+    </link>
+  </model>
+</sdf>

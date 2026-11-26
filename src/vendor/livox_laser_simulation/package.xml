@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>livox_laser_simulation</name>
+  <version>0.1.0</version>
+  <description>Gazebo Classic Mid360 ray sensor plugin.</description>
+  <maintainer email="maintainers@example.org">Training maintainers</maintainer>
+  <license>MIT</license>
+  <buildtool_depend>catkin</buildtool_depend>
+  <depend>gazebo_dev</depend>
+  <depend>tf</depend>
+  <depend>roscpp</depend>
+  <depend>sensor_msgs</depend>
+  <exec_depend>gazebo_ros</exec_depend>
+</package>

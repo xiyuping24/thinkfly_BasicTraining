@@ -1,0 +1,10 @@
+/build/
+/devel/
+/install/
+/logs/
+/.catkin_workspace
+/.catkin_tools/
+/src/CMakeLists.txt
+__pycache__/
+.pytest_cache/
+*.py[cod]

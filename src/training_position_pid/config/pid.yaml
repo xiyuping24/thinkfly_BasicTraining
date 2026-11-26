@@ -1,0 +1,7 @@
+# Axis order is x, y, z. Measured map velocity supplies the derivative term.
+kp: [1.0, 1.0, 1.2]
+ki: [0.025, 0.025, 0.04]
+kd: [0.30, 0.30, 0.35]
+max_xy: 0.8     # m/s, horizontal vector norm
+max_z: 0.55     # m/s
+tolerance: 0.14 # m, 3-D waypoint acceptance radius
