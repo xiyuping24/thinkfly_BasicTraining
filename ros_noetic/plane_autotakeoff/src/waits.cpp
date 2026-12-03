@@ -20,3 +20,14 @@ bool PlaneAutoTakeoff::waitForMode(const std::string& target_mode, double timeou
     return false;
 }
 
+void PlaneAutoTakeoff::waitTakeoffComplete()
+{
+    if (waitForMode("AUTO.LOITER", 10.0) ||
+        waitForMode("AUTO.MISSION", 10.0))
+    {
+        ROS_INFO("Takeoff confirmed by mode");
+        return;
+    }
+
+    ROS_ERROR("Takeoff not confirmed within timeout!");
+}

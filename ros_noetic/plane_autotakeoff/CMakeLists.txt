@@ -9,7 +9,7 @@ find_package(catkin REQUIRED COMPONENTS
 
 catkin_package(
   INCLUDE_DIRS include
-  CATKIN_DEPENDS roscpp std_msgs mavros_msgs   
+  CATKIN_DEPENDS roscpp std_msgs mavros_msgs   # ★ 加 mavros_msgs
 )
 
 include_directories(
@@ -23,7 +23,7 @@ add_library(plane_autotakeoff_lib
   src/takeoffs.cpp
   src/waits.cpp
   src/run.cpp
-  src/sends
+  src/sends.cpp
 )
 
 add_executable(plane_autotakeoff_node

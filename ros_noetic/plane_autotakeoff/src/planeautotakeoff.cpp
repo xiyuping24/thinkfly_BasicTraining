@@ -7,6 +7,7 @@ PlaneAutoTakeoff::PlaneAutoTakeoff()
     cmd_pub_ = nh.advertise<std_msgs::String>(
         "/xtdrone/plane_0/cmd", 3);
 
+    // ★ 订阅状态
     state_sub_ = nh.subscribe<mavros_msgs::State>(
         "/plane_0/mavros/state", 10,
         &PlaneAutoTakeoff::stateCallback, this);
