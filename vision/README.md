@@ -1,6 +1,6 @@
 # vision — 图像分类入门（PyTorch + FashionMNIST）
 
-一个面向新手的最小深度学习图像分类项目：用 PyTorch 训练一个全连接神经网络，识别 FashionMNIST 服装图片（28×28 灰度图，共 10 个类别）。
+一个小的深度学习图像分类项目：用 PyTorch 训练一个全连接神经网络，识别 FashionMNIST 服装图片（28×28 灰度图，共 10 个类别）。对深度学习，机器视觉有兴趣的同学可以看着玩玩
 
 ## 目录结构
 
@@ -35,6 +35,7 @@ pip install torch torchvision matplotlib
 cd vision
 python src/train.py
 ```
+直接在vscode中进入train.py文件，点运行键就行了，可以观察命令行输出
 
 脚本会：
 
@@ -48,8 +49,9 @@ python src/train.py
 ```bash
 python "src/reload_and_classify.py"
 ```
+在vscode中进入reload_and_classify.py，点击运行键
 
-会加载权重，对测试集第一张图做分类，打印 `Predicted`（预测类别）和 `Actual`（真实类别）。
+将加载训练好的权重参数，对测试集第一张图做分类，打印 `Predicted`（预测类别）和 `Actual`（真实类别）。
 
 ## 原理讲解
 
